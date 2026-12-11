@@ -6,6 +6,21 @@ const path = require('node:path');
 
 const repo = path.resolve(__dirname, '..');
 const script = path.join(repo, 'examples/ghostty-rotation/rotate.sh');
+// rotate.sh is POSIX sh. Windows has no /bin/sh, so use the one Git for Windows
+// ships (its inner sh, which keeps our PATH order so the date and ps stubs win).
+function findShell() {
+  if (process.platform !== 'win32') return '/bin/sh';
+  const git = spawnSync('git', ['--exec-path'], { encoding: 'utf8' });
+  if (git.status !== 0) return null;
+  const sh = path.resolve(git.stdout.trim(), '../../../usr/bin/sh.exe');
+  return fs.existsSync(sh) ? sh : null;
+}
+
+const shell = findShell();
+if (!shell) {
+  console.log('Ghostty rotation checks skipped: no POSIX sh found (Git for Windows provides one)');
+  process.exit(0);
+}
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'brass-lasers-rotation-'));
 
 try {
@@ -27,7 +42,7 @@ try {
   fs.writeFileSync(path.join(bin, 'ps'), '#!/bin/sh\nprintf "reload\\n" >> "$TEST_RELOADS"\n', { mode: 0o755 });
 
   function run(time, settings = {}) {
-    return spawnSync('/bin/sh', [script], {
+    return spawnSync(shell, [script], {
       encoding: 'utf8',
       env: {
         HOME: fixture,
