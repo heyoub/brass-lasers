@@ -11,6 +11,7 @@ agent-tools/**
 .cursor/**
 *.plan.md
 scripts/**
+examples/**
 node_modules/**
 **/*.map
 media/screenshots/**

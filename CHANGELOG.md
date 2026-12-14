@@ -4,6 +4,10 @@ All notable drops of **Brass Lasers 4AM** land here. Newest first. Hydrate accor
 
 ## Unreleased
 
+### Ghostty
+
+- Added an [opt-in macOS rotation](examples/ghostty-rotation/README.md) that switches themes at festival set times.
+
 ### Wallpapers
 
 - **A world for every set:** 4AM keeps the original synthwave; the other eight sets each get their own scene, drawn from the palette in the icons' enamel, resin and matte materials.

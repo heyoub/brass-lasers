@@ -17,6 +17,8 @@ Every port is checked on every commit. **[COMPAT.md](COMPAT.md)** shows what eac
 | **Alacritty** | Add `import = ["~/path/to/alacritty/brass-lasers-4am.toml"]` under `[general]` in `alacritty.toml`. |
 | **iTerm2** | Settings → Profiles → Colors → **Color Presets… → Import…** → pick `iterm2/Brass Lasers <Variant>.itermcolors`. |
 
+On macOS, you can also [rotate Ghostty themes on a schedule](../examples/ghostty-rotation/README.md).
+
 ## Editors
 
 | Editor | Install |
