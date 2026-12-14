@@ -70,6 +70,9 @@ jobs:
         run: |
           awk -v v="$VERSION" '$0 ~ "^## "v"( |$)" {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md > notes.md
           if [ ! -s notes.md ]; then echo "::error::No notes under '## $VERSION' in CHANGELOG.md"; exit 1; fi
+          # Links in the changelog are relative to the repo; on the release page they would 404.
+          # Point them at this tag instead. Full URLs and #anchors are left alone.
+          sed -E -i "s|\\]\\(([^)#:][^):]*)\\)|](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/\\1)|g" notes.md
 
       - name: GitHub Release
         env:
