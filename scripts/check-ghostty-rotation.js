@@ -46,7 +46,10 @@ try {
       encoding: 'utf8',
       env: {
         HOME: fixture,
-        PATH: bin + path.delimiter + process.env.PATH,
+        // Stubs first. On Windows, sh's own folder next: it holds mktemp, cmp and
+        // friends, and is not on PATH outside a Git Bash session.
+        PATH: [bin, process.platform === 'win32' ? path.dirname(shell) : null, process.env.PATH]
+          .filter(Boolean).join(path.delimiter),
         XDG_CONFIG_HOME: path.dirname(config),
         TEST_TIME: time,
         TEST_RELOADS: reloads,
